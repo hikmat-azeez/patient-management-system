@@ -39,9 +39,13 @@ class Patient:
 
 class ClinicSystem:
     def __init__(self,filename="patients.json"):
-        self.filename = filename
+        self.filename = os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                filename
+            )
         self.patients = {}         #patients list created
         self.load_data()  # Automatically loads existing records on startup
+    
 
     def save_data(self):        #Converts all Patient objects to dictionaries and writes them to patients.json.
         data_to_save = {}
@@ -142,13 +146,3 @@ while True:
 
     else:
         print("Invalid choice. Try again.")
-
-        
-
-
-    
-
-
-
-
-
